@@ -1,3 +1,17 @@
+# Clash.Meta
+
+[Clash Neo](https://github.com/huarunwin/Clash-Neo) 使用的内核。开发分支 `neo` 继承 [FlClash 的适配提交](https://github.com/chen08209/Clash.Meta/tree/FlClash)，当前合入 [MetaCubeX/mihomo v1.19.36](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36)。客户端按提交锁定子模块，Go 模块路径沿用上游。
+
+- `FlClash` 保留原始适配版本 `fea29264`，基于 v1.19.34。
+- `Meta` 记录最近一次合入的官方稳定版。
+- `neo` 合并官方稳定版并保留客户端扩展。升级时在本仓库运行下列测试，再更新客户端的子模块、Go 依赖与 `build_config.yaml`，执行 `make core-test core-check`。
+
+```sh
+go test -tags with_gvisor ./adapter/outboundgroup ./adapter/provider ./component/process ./component/proxydialer ./dns
+```
+
+## 上游说明
+
 <h1 align="center">
   <img src="Meta.png" alt="Meta Kennel" width="200">
   <br>Meta Kernel<br>
