@@ -1,0 +1,12 @@
+8dcfec767d84431cd2dad88b99ef3b1cd450547e feat: support FlClash
+6b706dc130c1cf21323d3ca27e628adae15e8025 feat: list use providers among a group's proxies by use-position
+9939e722eba40c21517734132ab0d30871408973 feat: clear every DNS answer and client state on request
+2205e13a98ec03b3420cc92192f91236b9922692 feat: find the mapping a proxy provider builds a proxy from
+88ea8a072b72cd16aac2e53d41afa0534e52e83a feat: resolve the route a connection would take without dialing it
+d0565d684b02a5ca8c1a8dbf6fe5f8df07d83cb3 feat: wait the host's delay test timeout in a health check that names none
+3fd3c2ea425364d6ab2397a901adf5ed54e3fd5d fix: test the proxies a provider update swaps in during a health check
+f13703314eb6b5b02872a3c9fc65f2d257b9ae15 fix: leave an unmeasured url-test pick once a member is measured
+ae535706cdf85907eb3962858b9b7f11f1e012fa fix: hold an unusable url-test pick for a second
+5b453f80dbcee6b3ecfb0415bcace24a48c88707 feat: reopen an outbound's shared connection when the host changes network
+4667e212530f4833b26f1b5be72fe1d68ba15941 feat: tell the host of a connection the tunnel gave up dialing
+fea29264f541cba170bb8b7dda84697aa1dbcc3b fix: find a connection's process when macOS hides other sockets

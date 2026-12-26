@@ -1,3 +1,22 @@
+# Clash.Meta
+
+[Clash Neo](https://github.com/huarunwin/Clash-Neo) 使用的独立内核。当前基线是 [MetaCubeX/mihomo v1.19.36](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36)，版本和完整提交见 [neo/upstream](neo/upstream)。Go 模块路径沿用上游。
+
+- `Meta` 对应官方稳定版，`neo` 从该版本应用[必要补丁](neo/patches)。客户端只引用验证后的完整提交。
+- `FlClash` 保留[最初的适配历史](https://github.com/chen08209/Clash.Meta/tree/fea29264f541cba170bb8b7dda84697aa1dbcc3b)。后续直接跟进官方稳定版。
+- 首次迁移复用了 12 个适配提交。原来的 `1d92711a` 已由上游 [100ff73a](https://github.com/MetaCubeX/mihomo/commit/100ff73ae769c15562d6e174e88bf0da401ec4e2) 覆盖，不再重复应用。
+
+## 验证
+
+使用含完整历史和上游标签的检出。验证脚本在临时 Git 索引中逐项应用补丁，核对当前提交与预期源码是否一致。具体升级步骤见 [AGENTS.md](AGENTS.md)。
+
+```sh
+./neo/verify.sh
+go test -tags with_gvisor ./adapter/outboundgroup ./adapter/provider ./component/process ./component/proxydialer ./dns
+```
+
+## 上游说明
+
 <h1 align="center">
   <img src="Meta.png" alt="Meta Kennel" width="200">
   <br>Meta Kernel<br>
